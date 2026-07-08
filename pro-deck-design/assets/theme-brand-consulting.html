@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Brand-Consulting Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{
+  /* ===== THEME: BRAND-CONSULTING (consulting structure + Antarestar palette + casual voice) ===== */
+  --navy:#1A294D;          /* primary navy — rail, active tab, table head, step badges, dark boxes, titles */
+  --navy-2:#253968;        /* slightly bluer navy — right header bar */
+  --orange:#E27336;        /* primary orange — left header bars, subtitle kicker, X badge, accent */
+  --amber:#ECA651;         /* warm amber — secondary header bars, positive-warn pill */
+  --green:#3E9B55;         /* success — outcome box / good verdict */
+  --green-soft:#E8F3EA;
+  --red:#C65048;           /* alert verdict text */
+  --pill-red:#F6E1E0;      /* red/erosion pill bg */
+  --pill-amber:#F6E6C9;    /* flat/amber pill bg */
+  --tab-off:#C8CCD3;
+  --ink:#1E2733; --muted:#6A7280; --line:#D8DEE8;
+  --display:'Poppins',sans-serif; --body:'Lato',sans-serif;
+  --conf:'Antarestar · Internal Commercial · Strictly confidential';
+  --rail:'PT ANTARESTAR GLOBAL KREATIFINDO';
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#3a3a3a;font-family:var(--body);color:var(--ink)}
+.slide{position:relative;width:1280px;height:720px;margin:24px auto;overflow:hidden;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 60px,rgba(214,224,240,.22) 60px 62px),linear-gradient(135deg,#EEF3FA,#FCFDFF);
+  box-shadow:0 8px 40px rgba(0,0,0,.4)}
+@media print{body{background:#fff}.slide{margin:0;page-break-after:always;box-shadow:none}@page{size:1280px 720px;margin:0}}
+
+/* left brand rail */
+.rail{position:absolute;left:0;top:0;bottom:0;width:50px;background:var(--navy);z-index:6}
+.rail span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);color:#fff;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:1.5px;white-space:nowrap}
+.rail span::after{content:var(--rail)}
+.railmark{position:absolute;left:25px;top:16px;transform:translateX(-50%);width:30px;height:30px;border-radius:9px;background:var(--orange);display:flex;align-items:center;justify-content:center;z-index:7}
+.railmark svg{width:19px;height:19px;color:#fff;stroke-width:2.4}
+
+/* top tabs = section map */
+.tabs{position:absolute;left:74px;right:34px;top:22px;display:flex;gap:12px;z-index:5}
+.tab{flex:1;text-align:center;border-radius:10px;padding:10px 6px;font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.2px;color:#fff;background:var(--tab-off)}
+.tab.on{background:var(--navy)}
+
+/* big title + orange kicker subtitle */
+.ptitle{position:absolute;left:78px;right:40px;top:90px;font-family:var(--display);font-weight:900;font-size:37px;color:var(--navy);line-height:1.0;letter-spacing:-.6px;white-space:nowrap}
+.psub{position:absolute;left:80px;right:40px;top:138px;font-family:var(--display);font-weight:700;font-size:19px;color:var(--orange);line-height:1.25}
+
+/* header-bar + card */
+.barhead{color:#fff;font-family:var(--display);font-weight:800;font-size:23px;display:flex;align-items:center;justify-content:center;gap:12px;padding:13px;border-radius:14px 14px 0 0}
+.barhead svg{width:26px;height:26px;stroke-width:2.2}
+.bh-orange{background:var(--orange)} .bh-navy{background:var(--navy)} .bh-amber{background:var(--amber)}
+.card{background:#fff;border:2px solid #E1E6EF;border-top:none;border-radius:0 0 14px 14px}
+.card .body{padding:20px 24px;font-size:18px;line-height:1.46}
+
+/* footer confidential */
+.conf{position:absolute;right:34px;bottom:9px;font-style:italic;color:#9aa0a6;font-size:13px;z-index:6}
+.conf::after{content:var(--conf)}
+
+/* === status pill (table verdict chip) === */
+.pill{display:inline-block;font-family:var(--display);font-weight:800;font-size:15px;padding:6px 18px;border-radius:999px}
+.pill.amber{background:var(--pill-amber);color:#B5701F}
+.pill.red{background:var(--pill-red);color:var(--red)}
+
+/* === data table === */
+table.dt{width:100%;border-collapse:separate;border-spacing:0 0}
+table.dt thead th{background:var(--navy);color:#fff;font-family:var(--display);font-weight:800;font-size:17px;text-align:left;padding:10px 18px}
+table.dt thead th:first-child{border-radius:10px 0 0 10px}
+table.dt thead th:last-child{border-radius:0 10px 10px 0}
+table.dt tbody td{padding:6px 18px;font-size:16px;border-bottom:1px solid #EEF1F6}
+table.dt tbody tr:nth-child(even){background:#F7F9FC}
+
+/* === do / don't rows === */
+.dorow{display:flex;align-items:flex-start;gap:14px;margin-top:13px;font-size:17px;line-height:1.38}
+.dobadge{flex:0 0 36px;width:36px;height:36px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff}
+.dobadge svg{width:56%;height:56%;stroke-width:2.4}
+.dobadge.bad{background:var(--orange)} .dobadge.good{background:var(--navy)}
+
+/* === nested sub-card === */
+.subcard{border:1.5px solid #D8DEE8;border-radius:12px;padding:12px 18px;margin-top:10px;background:#fff}
+.subcard h4{font-family:var(--display);font-weight:800;font-size:18px;color:var(--navy);margin-bottom:4px}
+
+/* verdict rows (✓/✗ text lines) */
+.vrow{font-size:16px;line-height:1.55}
+.vgood{color:var(--green);font-weight:800} .vbad{color:var(--red);font-weight:800}
+
+/* === bottom callout strip === */
+.callout{display:flex;align-items:center;gap:16px;border-radius:12px;padding:12px 20px;font-size:17px;line-height:1.32}
+.callout.dash{border:2px dashed var(--orange);background:#FFF8F2}
+.callout .cbadge{flex:0 0 48px;width:48px;height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:var(--amber);color:#fff}
+.callout .cbadge svg{width:54%;height:54%;stroke-width:2}
+.callout.solid{border-left:6px solid var(--orange);background:#FFF8F2}
+
+/* numbered step (big circle + title + paragraph) */
+.step{display:flex;gap:22px;align-items:flex-start}
+.step .num{flex:0 0 50px;width:50px;height:50px;border-radius:999px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:900;font-size:24px}
+.step .stext{font-size:18px;line-height:1.42}
+.step .stext b{color:var(--navy)}
+
+/* footer dual boxes */
+.fbox{border-radius:13px;padding:11px 18px;color:#fff}
+.fbox h5{font-family:var(--display);font-weight:900;font-size:18px;margin-bottom:4px}
+.fbox p{font-size:14px;line-height:1.3;opacity:.95}
+.fbox.green{background:var(--green)} .fbox.navy{background:var(--navy)}
+
+.row{display:flex}.col{display:flex;flex-direction:column}
+.bodyzone{position:absolute;left:78px;right:40px;top:170px;bottom:34px}
+b.hl{color:var(--navy)} b.ho{color:var(--orange)}
+.pchip{flex:0 0 38px;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--navy)}
+.pchip.orange{background:var(--orange)}
+.pchip svg{width:20px;height:20px;stroke-width:2.2}
+.prow{display:flex;gap:14px;align-items:flex-start}
+</style></head>
+<body>
+
+<!-- ===== SLIDE 1 · DIAGNOSIS — status-pill table + narrative + do/don't + callout ===== -->
+<section class="slide">
+  <div class="rail"><span></span></div>
+  <div class="railmark"><i data-lucide="mountain"></i></div>
+  <div class="tabs"><div class="tab on">Diagnosis</div><div class="tab">Root Cause</div><div class="tab">The Fix</div><div class="tab">Eksekusi</div><div class="tab">Metrik &amp; Target</div><div class="tab">Risiko</div></div>
+  <div class="ptitle">GMV Max mentok di ~1M, budget naik tapi delivery flat</div>
+  <div class="psub">Gejala klasik audience-pool exhaustion — bukan masalah budget, bukan masalah kreatif</div>
+  <div class="bodyzone row" style="gap:26px;align-items:stretch">
+    <!-- LEFT: data table -->
+    <div class="col" style="flex:1.3">
+      <div class="barhead bh-orange"><i data-lucide="activity"></i>Apa yang Kebaca di Data</div>
+      <div class="card col" style="flex:1;padding:16px 20px">
+        <table class="dt" style="flex:1">
+          <thead><tr><th>Sinyal</th><th>Kondisi</th><th>Baca</th></tr></thead>
+          <tbody>
+            <tr><td>Spend GMV Max</td><td>plateau ~Rp1M/hari</td><td><span class="pill amber">FLAT</span></td></tr>
+            <tr><td>Budget dinaikin</td><td>delivery nggak ikut naik</td><td><span class="pill red">GAGAL SERAP</span></td></tr>
+            <tr><td>Frequency</td><td>naik ke audience sama</td><td><span class="pill red">JENUH</span></td></tr>
+            <tr><td>CPM</td><td>merangkak naik</td><td><span class="pill red">MAHAL</span></td></tr>
+            <tr><td>ROAS</td><td>turun pelan tapi konsisten</td><td><span class="pill red">EROSI</span></td></tr>
+            <tr><td>CTR</td><td>melemah, ad fatigue mulai</td><td><span class="pill red">LELAH</span></td></tr>
+            <tr><td style="border:none">Repeat-buyer share</td><td style="border:none">naik, akuisisi melemah</td><td style="border:none"><span class="pill red">STAGNAN</span></td></tr>
+          </tbody>
+        </table>
+        <div class="callout solid" style="margin-top:10px"><div><b class="ho">Pola:</b> semua sinyal nunjuk arah sama. Ini bukan anomali 1 metrik — ini <b class="hl">sistemik di level audience pool.</b></div></div>
+      </div>
+    </div>
+    <!-- RIGHT: narrative + do/don't -->
+    <div class="col" style="flex:1">
+      <div class="barhead bh-navy"><i data-lucide="help-circle"></i>Kenapa Naikin Budget Nggak Ngefek</div>
+      <div class="card col" style="flex:1"><div class="body" style="display:flex;flex-direction:column">
+        <div class="prow"><div class="pchip orange"><i data-lucide="zap"></i></div><p style="flex:1">GMV Max itu <b class="hl">harvesting engine</b> — dia manen high-intent audience yang udah ada di pool. Begitu pool habis dipanen, nambah budget cuma bikin sistem <b class="hl">nembak orang yang sama berulang</b> (frequency naik) di harga makin mahal (CPM naik).</p></div>
+        <div class="prow" style="margin-top:14px"><div class="pchip"><i data-lucide="waves"></i></div><p style="flex:1">Analoginya: lo punya kolam ikan, GMV Max jala-nya. Nambah jala gede nggak nambah tangkapan kalau <b class="hl">ikannya udah abis.</b> Yang lo butuh bukan jala lebih gede — tapi <b class="hl">isi ulang kolamnya.</b></p></div>
+        <div style="border-top:1px solid #EEF1F6;margin-top:16px;padding-top:6px">
+          <div class="dorow"><div class="dobadge bad"><i data-lucide="x"></i></div><div><b style="color:var(--red)">Yang salah dilakuin:</b> terus naikin budget GMV Max sambil berharap delivery ikut naik.</div></div>
+          <div class="dorow"><div class="dobadge good"><i data-lucide="check"></i></div><div><b style="color:var(--green)">Yang bener:</b> expand pool dulu lewat Consideration, baru GMV Max manen.</div></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+  <div class="conf"></div>
+</section>
+
+<!-- ===== SLIDE 2 · THE FIX — numbered steps + metric card + nested sub-card + footer boxes ===== -->
+<section class="slide">
+  <div class="rail"><span></span></div>
+  <div class="railmark"><i data-lucide="mountain"></i></div>
+  <div class="tabs"><div class="tab">Diagnosis</div><div class="tab">Root Cause</div><div class="tab on">The Fix</div><div class="tab">Eksekusi</div><div class="tab">Metrik &amp; Target</div><div class="tab">Risiko</div></div>
+  <div class="ptitle">Fix: Consideration Ads 2–3 minggu buat isi ulang pool</div>
+  <div class="psub">Pisahin fungsi: Consideration ngisi kolam, GMV Max manen. Ukur pakai CPNB, bukan ROAS harian.</div>
+  <div class="bodyzone row" style="gap:26px;align-items:stretch">
+    <!-- LEFT: 3 steps -->
+    <div class="col" style="flex:1.05">
+      <div class="barhead bh-amber"><i data-lucide="list-checks"></i>Mekanisme Eksekusi · 3 Langkah</div>
+      <div class="card col" style="flex:1;justify-content:space-between;padding:26px 28px">
+        <div class="step"><div class="num">1</div><div class="stext"><b>Nyalain Consideration Ads paralel.</b> Tujuannya bukan jualan langsung — tapi narik audience high-intent baru (video view, traffic, engagement) ke pool yang bisa dipanen GMV Max.</div></div>
+        <div class="step"><div class="num">2</div><div class="stext"><b>Jalanin 2–3 minggu konsisten.</b> Pool butuh waktu kebentuk. Jangan dimatiin di hari ke-3 cuma karena ROAS keliatan jelek — fungsinya emang beda dari conversion ads.</div></div>
+        <div class="step"><div class="num">3</div><div class="stext"><b>Biarin GMV Max manen pool baru.</b> Setelah pool keisi, delivery GMV Max harusnya mulai naik lagi tanpa nambah CPM segila sebelumnya — ceiling kebuka.</div></div>
+        <div class="callout solid"><div><b class="ho">Aturan main:</b> Consideration &amp; GMV Max jalan <b class="hl">barengan</b>, bukan gantian. Satu ngisi, satu manen.</div></div>
+      </div>
+    </div>
+    <!-- RIGHT: metric -->
+    <div class="col" style="flex:1">
+      <div class="barhead bh-orange"><i data-lucide="gauge"></i>Metrik yang Dipantau: CPNB</div>
+      <div class="card col"><div class="body" style="display:flex;flex-direction:column;padding:14px 20px;font-size:16px;line-height:1.4">
+        <p><b class="hl">Cost-per-New-Buyer (CPNB)</b> = total spend ÷ jumlah <b class="hl">buyer baru</b> (bukan repeat). Ini metrik yang bener buat ngukur ekspansi pool — ROAS harian bakal nyesatin di fase ini karena belum ngitung efek pool yang baru kebentuk.</p>
+        <div style="background:#F4F6FA;border-radius:10px;padding:10px 16px;margin-top:10px">
+          <div class="vrow">✓ CPNB <span class="vgood">turun / stabil</span> → pool sehat, lanjut &amp; scale</div>
+          <div class="vrow">✗ CPNB <span class="vbad">naik terus</span> → kreatif/targeting salah, revisi dulu</div>
+        </div>
+        <div class="subcard"><h4>Benchmark sukses</h4>
+          <div style="font-size:16px;line-height:1.38">Baseline CPNB diset di <b class="hl">minggu-1</b>. Target: turun <b class="vgood" style="font-weight:800">≥10–15%</b> di minggu-2 seiring pool ngebentuk. Kalau flat 2 minggu → kreatif yang salah, bukan strategi.</div></div>
+        <div style="font-style:italic;color:var(--muted);font-size:15px;padding-top:7px">Tracking harian di sheet/dashboard, di-review tiap 3 hari.</div>
+      </div></div>
+      <div class="row" style="gap:14px;margin-top:9px;margin-bottom:6px">
+        <div class="fbox green" style="flex:1"><h5>Outcome diharapkan</h5><p>Ceiling GMV kebuka, delivery naik, CPM stabil</p></div>
+        <div class="fbox navy" style="flex:1"><h5>Window evaluasi</h5><p>Review H-14, keputusan scale H-21</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="conf"></div>
+</section>
+
+<script>lucide.createIcons();</script>
+</body></html>
